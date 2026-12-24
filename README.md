@@ -1,34 +1,41 @@
-# App Inglese
+# Inglesiamo
 
-App per imparare l'inglese pensata per **studenti universitari italiani** che, dopo anni di esami, ancora non riescono a *usare* la lingua.
+L'inglese pratico per chi parla italiano. Nasce per gli studenti universitari che, dopo anni di esami, ancora non riescono a *usare* la lingua.
 
-Tre pilastri:
-- **Errori L1-specifici** — l'app conosce gli sbagli tipici di chi ha l'italiano come lingua madre e insiste lì.
-- **Produzione, non riconoscimento** — si scrive e si parla, non si sceglie fra quattro risposte.
-- **Ripasso a intervalli crescenti (FSRS)** — per ricordare davvero, non solo fino all'esame.
+**Si prova qui: [inglesiamo.pages.dev](https://inglesiamo.pages.dev)**
 
-## Stato
+![Esercizi e argomenti](.github/copertina.jpg)
 
-Fase 2 — l'app gira su iPhone tramite Expo Go: navigazione e tre schermate (Studia, Progressi,
-Impostazioni), ancora senza contenuti né database.
+## Che cosa fa
 
-## Stack
+- **Insiste sugli errori degli italiani.** Ogni risposta sbagliata finisce in una categoria (present perfect, articoli, preposizioni, false friend…) e il ripasso riparte da lì, anche con esercizi nuovi sullo stesso punto.
+- **Fa produrre.** Oltre alla scelta multipla si completano frasi, si leggono brani e notizie, si ripassa con le immagini. Un errore di battitura non conta come errore di grammatica.
+- **Copre un percorso intero**: grammatica, vocabolario, inglese per il lavoro (grafici, dati, tendenze) e una simulazione d'esame da 50 domande in 60 minuti.
+- **Tiene il conto**: progressi, premi e profilo, sincronizzabili fra dispositivi.
 
-Expo (React Native) + TypeScript · expo-router · SQLite locale · offline-first, nessun account.
+## Com'è fatto
 
-**Expo SDK 54**, non l'ultima: l'app Expo Go pubblicata sull'App Store è ferma alla 54, e un
-progetto con SDK più recente non è apribile su nessun telefono.
+Expo (React Native) e TypeScript, con expo-router: la stessa base gira su iPhone, Android e browser. Supabase si occupa della sincronia, Cloudflare Pages del sito.
 
-## Come avviare
+| Cartella | Contenuto |
+|---|---|
+| `app` | le schermate |
+| `src/content` | le unità di studio e gli esercizi |
+| `src/domain` | correzione, ripasso e premi |
+| `src/sync` | sincronia e aggiornamenti |
+| `supabase` | lo schema del database |
 
-```bash
-npm install       # solo la prima volta
-npx expo start    # poi inquadra il QR con la Fotocamera dell'iPhone
+## Avviarlo
+
+```sh
+git clone https://github.com/Izarpix/app-inglese.git
+cd app-inglese
+npm install
+npx expo start
 ```
 
-iPhone e computer devono essere sulla stessa rete Wi-Fi.
+Con l'app Expo Go si inquadra il codice QR; telefono e computer devono stare sulla stessa rete. Con `npm run web` si apre nel browser. Il progetto resta su Expo SDK 54, la versione che Expo Go supporta sull'App Store.
 
-## Documentazione
+---
 
-La documentazione di progetto (`docs/`, `CLAUDE.md`) resta **in locale** e non è pubblicata qui:
-su GitHub va solo ciò che serve a far girare l'app.
+Un'app di [Izarpix](https://github.com/izarpix-community), marchio indipendente.
